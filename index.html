@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silverdale Smiles — Family Dental Care, Opening Late 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+    --chocolate:#241c15;
+    --chocolate-soft:#3a2f26;
+    --beige:#efe6d9;
+    --beige-light:#f7f1e8;
+    --beige-deep:#e3d5c2;
+    --white:#ffffff;
+    --taupe:#8c7a66;
+    --gold:#b99a6b;
+    --ink:#2b241d;
+    --display:'Marcellus', Georgia, serif;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,header{scroll-margin-top:5.5rem}
+body{
+    font-family:var(--sans);
+    font-weight:300;
+    background:var(--beige-light);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* ============ NAV — liquid glass ============ */
+nav{
+    position:fixed;
+    top:1.25rem;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1100px, calc(100% - 2.5rem));
+    z-index:1000;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.65);
+    border-radius:100px;
+    box-shadow:0 8px 32px rgba(36,28,21,0.10), inset 0 1px 0 rgba(255,255,255,0.8);
+    padding:0.85rem 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    transition:background 0.4s ease;
+}
+nav.scrolled{background:rgba(255,255,255,0.82)}
+.nav-logo{
+    font-family:var(--display);
+    font-size:1rem;
+    font-weight:400;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--chocolate);
+    text-decoration:none;
+    white-space:nowrap;
+}
+.nav-links{display:flex;gap:2.2rem;align-items:center}
+.nav-links a{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--chocolate-soft);
+    text-decoration:none;
+    font-weight:400;
+    transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+    background:var(--chocolate);
+    color:var(--beige-light) !important;
+    padding:0.6rem 1.5rem;
+    border-radius:100px;
+    transition:background 0.3s, transform 0.3s;
+}
+.nav-cta:hover{background:var(--chocolate-soft);color:var(--beige-light) !important;transform:translateY(-1px)}
+
+/* ============ HERO ============ */
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:4rem;
+    padding:9rem 6vw 5rem;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(ellipse 80% 60% at 85% 10%, rgba(185,154,107,0.18), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 10% 90%, rgba(227,213,194,0.7), transparent 65%),
+        linear-gradient(160deg, #f9f4ec 0%, #efe6d9 55%, #e9dcc9 100%);
+}
+/* herringbone texture whisper */
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(45deg, rgba(140,122,102,0.045) 0 2px, transparent 2px 26px),
+                     repeating-linear-gradient(-45deg, rgba(140,122,102,0.045) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+}
+.hero-left{position:relative;z-index:2}
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.9rem;
+    font-size:0.72rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    font-weight:400;
+    margin-bottom:1.8rem;
+}
+.eyebrow::before{content:'';width:44px;height:1px;background:var(--gold)}
+.hero h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2.8rem, 5.4vw, 4.6rem);
+    line-height:1.08;
+    letter-spacing:0.01em;
+    color:var(--chocolate);
+    margin-bottom:1.6rem;
+}
+.hero h1 em{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+}
+.hero-sub{
+    font-size:1.05rem;
+    max-width:46ch;
+    color:var(--chocolate-soft);
+    margin-bottom:2.4rem;
+}
+.hero-marks{
+    display:flex;
+    gap:2.5rem;
+    flex-wrap:wrap;
+}
+.hero-mark{display:flex;align-items:center;gap:0.7rem}
+.hero-mark svg{width:18px;height:18px;stroke:var(--gold);flex-shrink:0}
+.hero-mark span{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--chocolate-soft);
+}
+
+/* ---- glass waitlist card in hero ---- */
+.glass-card{
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.42);
+    backdrop-filter:blur(28px) saturate(150%);
+    -webkit-backdrop-filter:blur(28px) saturate(150%);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:24px;
+    box-shadow:0 24px 60px rgba(36,28,21,0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+    padding:2.8rem 2.6rem;
+}
+.glass-card::after{
+    content:'';
+    position:absolute;
+    top:0;left:8%;right:8%;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent);
+}
+.card-badge{
+    display:inline-block;
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid rgba(185,154,107,0.45);
+    border-radius:100px;
+    padding:0.4rem 1.1rem;
+    margin-bottom:1.4rem;
+    background:rgba(255,255,255,0.4);
+}
+.glass-card h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.9rem;
+    line-height:1.2;
+    color:var(--chocolate);
+    margin-bottom:0.7rem;
+}
+.glass-card p{
+    font-size:0.92rem;
+    color:var(--chocolate-soft);
+    margin-bottom:1.8rem;
+}
+.field{margin-bottom:0.9rem}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.field input{
+    width:100%;
+    padding:0.95rem 1.3rem;
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:0.95rem;
+    color:var(--ink);
+    background:rgba(255,255,255,0.65);
+    border:1px solid rgba(140,122,102,0.28);
+    border-radius:14px;
+    transition:border 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.field input::placeholder{color:var(--taupe)}
+.field input:focus{
+    outline:none;
+    background:var(--white);
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(185,154,107,0.15);
+}
+.btn-primary{
+    width:100%;
+    padding:1.05rem;
+    font-family:var(--sans);
+    font-size:0.82rem;
+    font-weight:500;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--beige-light);
+    background:var(--chocolate);
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    transition:background 0.3s, transform 0.3s, box-shadow 0.3s;
+    margin-top:0.4rem;
+}
+.btn-primary:hover{
+    background:var(--chocolate-soft);
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(36,28,21,0.25);
+}
+.card-note{
+    font-size:0.75rem !important;
+    color:var(--taupe) !important;
+    text-align:center;
+    margin:1.1rem 0 0 !important;
+}
+.form-success{
+    display:none;
+    text-align:center;
+    padding:2.5rem 1rem;
+}
+.form-success.show{display:block;animation:fadeUp 0.5s ease}
+.form-success svg{width:44px;height:44px;stroke:var(--gold);margin-bottom:1rem}
+.form-success h3{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--chocolate);
+    margin-bottom:0.5rem;
+}
+.form-success p{font-size:0.9rem;margin:0 !important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ SECTIONS ============ */
+section{padding:6.5rem 6vw}
+.section-head{max-width:640px;margin:0 auto 4rem;text-align:center}
+.section-head .eyebrow{justify-content:center}
+.section-head .eyebrow::after{content:'';width:44px;height:1px;background:var(--gold)}
+.section-head h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2rem, 3.6vw, 3rem);
+    line-height:1.15;
+    color:var(--chocolate);
+    margin-bottom:1.1rem;
+}
+.section-head h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
+.section-head p{color:var(--chocolate-soft);font-size:1rem}
+
+/* ---- welcome (split) ---- */
+.welcome{background:var(--white)}
+.welcome-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5rem;
+    align-items:center;
+    max-width:1200px;
+    margin:0 auto;
+}
+.welcome-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:20px;
+    overflow:hidden;
+    background:linear-gradient(150deg, #e9dcc9, #d9c7ac);
+    box-shadow:0 28px 60px rgba(36,28,21,0.16);
+}
+.welcome-visual img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.photo-frame{
+    position:absolute;
+    inset:1.1rem;
+    border:1px solid rgba(255,255,255,0.65);
+    border-radius:12px;
+    pointer-events:none;
+}
+.wordmark{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(1.4rem,2.6vw,2rem);
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--chocolate);
+    line-height:1.5;
+}
+.wordmark-rule{
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    margin-top:0.9rem;
+    color:var(--chocolate);
+    font-size:0.7rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+}
+.wordmark-rule::before,.wordmark-rule::after{content:'';width:38px;height:1px;background:var(--chocolate)}
+.welcome-copy .eyebrow{margin-bottom:1.4rem}
+.welcome-copy h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2rem,3.4vw,2.8rem);
+    line-height:1.15;
+    color:var(--chocolate);
+    margin-bottom:1.5rem;
+}
+.welcome-copy h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
+.welcome-copy p{margin-bottom:1.3rem;color:var(--chocolate-soft);font-size:1rem}
+.signature{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.2rem;
+    color:var(--taupe);
+    margin-top:1.8rem;
+}
+
+/* ---- care / services grid ---- */
+.care{background:var(--beige-light)}
+.care-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.6rem;
+    max-width:1200px;
+    margin:0 auto;
+}
+.care-card{
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.8);
+    border-radius:20px;
+    padding:2.6rem 2.2rem;
+    box-shadow:0 10px 34px rgba(36,28,21,0.06);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+.care-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 22px 48px rgba(36,28,21,0.11);
+}
+.care-icon{
+    width:52px;height:52px;
+    border-radius:16px;
+    background:linear-gradient(145deg, rgba(185,154,107,0.16), rgba(185,154,107,0.05));
+    border:1px solid rgba(185,154,107,0.3);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1.5rem;
+}
+.care-icon svg{width:24px;height:24px;stroke:var(--gold)}
+.care-card h3{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.35rem;
+    color:var(--chocolate);
+    margin-bottom:0.6rem;
+}
+.care-card p{font-size:0.92rem;color:var(--chocolate-soft)}
+
+/* ---- opening band (dark) ---- */
+.opening{
+    background:
+        radial-gradient(ellipse 70% 90% at 80% 0%, rgba(185,154,107,0.16), transparent 60%),
+        linear-gradient(160deg, #2b2219 0%, #241c15 60%, #1d1611 100%);
+    color:var(--beige);
+    text-align:center;
+}
+.opening .eyebrow{color:var(--gold);justify-content:center}
+.opening .eyebrow::after{content:'';width:44px;height:1px;background:var(--gold)}
+.opening h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height:1.12;
+    color:var(--beige-light);
+    max-width:18ch;
+    margin:0 auto 1.4rem;
+}
+.opening h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
+.opening>p{max-width:52ch;margin:0 auto 3rem;color:rgba(239,230,217,0.75);font-size:1rem}
+.opening-steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.4rem;
+    max-width:960px;
+    margin:0 auto;
+}
+.step{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:18px;
+    padding:2.2rem 1.8rem;
+    text-align:left;
+}
+.step-label{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1rem;
+    color:var(--gold);
+    margin-bottom:0.7rem;
+}
+.step h3{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.3rem;
+    color:var(--beige-light);
+    margin-bottom:0.5rem;
+}
+.step p{font-size:0.88rem;color:rgba(239,230,217,0.65)}
+
+/* ---- founding families ---- */
+.founding{background:var(--white)}
+.founding-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5rem;
+    align-items:center;
+}
+.perk{display:flex;gap:1.2rem;margin-bottom:1.8rem;align-items:flex-start}
+.perk svg{width:22px;height:22px;stroke:var(--gold);flex-shrink:0;margin-top:0.2rem}
+.perk h3{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.2rem;
+    color:var(--chocolate);
+    margin-bottom:0.25rem;
+}
+.perk p{font-size:0.92rem;color:var(--chocolate-soft)}
+.founding-cta-card{
+    background:linear-gradient(150deg, var(--beige-light), var(--beige));
+    border:1px solid var(--beige-deep);
+    border-radius:24px;
+    padding:1.1rem 1.1rem 3rem;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(36,28,21,0.10);
+}
+.founding-photo{
+    border-radius:16px;
+    overflow:hidden;
+    aspect-ratio:16/11;
+    margin-bottom:2.2rem;
+}
+.founding-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.6s ease;
+}
+.founding-cta-card:hover .founding-photo img{transform:scale(1.03)}
+.founding-cta-card .wordmark{font-size:1.15rem}
+.founding-cta-card>p{margin:1.4rem 0 2rem;padding:0 1.5rem;font-size:0.95rem;color:var(--chocolate-soft)}
+.btn-outline{
+    display:inline-block;
+    padding:1rem 2.6rem;
+    font-size:0.8rem;
+    font-weight:500;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--chocolate);
+    text-decoration:none;
+    border:1px solid var(--chocolate);
+    border-radius:100px;
+    transition:background 0.3s, color 0.3s;
+}
+.btn-outline:hover{background:var(--chocolate);color:var(--beige-light)}
+
+/* ---- footer ---- */
+footer{
+    background:var(--chocolate);
+    color:rgba(239,230,217,0.7);
+    padding:4rem 6vw 2.5rem;
+    text-align:center;
+}
+.footer-wordmark{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:1.1rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--beige-light);
+    margin-bottom:0.6rem;
+}
+.footer-rule{
+    display:flex;align-items:center;justify-content:center;gap:0.8rem;
+    font-size:0.62rem;letter-spacing:0.5em;text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:2rem;
+}
+.footer-rule::before,.footer-rule::after{content:'';width:34px;height:1px;background:rgba(185,154,107,0.5)}
+.footer-links{display:flex;gap:2rem;justify-content:center;margin-bottom:2rem}
+.footer-links a{
+    color:rgba(239,230,217,0.7);
+    text-decoration:none;
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-fine{font-size:0.75rem;color:rgba(239,230,217,0.4)}
+
+/* ---- reveal on scroll ---- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.8s ease, transform 0.8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============ responsive ============ */
+img{max-width:100%}
+body{overflow-x:hidden}
+@media (max-width:960px){
+    .hero{grid-template-columns:1fr;padding-top:7.5rem;gap:2.8rem;min-height:auto}
+    .welcome-grid,.founding-inner{grid-template-columns:1fr;gap:3rem}
+    .care-grid,.opening-steps{grid-template-columns:1fr;max-width:520px}
+    .nav-links a:not(.nav-cta){display:none}
+    .welcome-visual{aspect-ratio:16/11}
+    .glass-card{max-width:560px;margin:0 auto;width:100%}
+    .hero-left{text-align:center}
+    .hero-left .eyebrow{justify-content:center}
+    .hero-left .eyebrow::after{content:'';width:44px;height:1px;background:var(--gold)}
+    .hero-sub{margin-left:auto;margin-right:auto}
+    .hero-marks{justify-content:center}
+}
+@media (max-width:520px){
+    section{padding:4rem 1.25rem}
+    .hero{padding:6.8rem 1.25rem 3.2rem;gap:2.2rem}
+    .hero h1{font-size:clamp(2.2rem, 9.5vw, 2.9rem)}
+    .hero-sub{font-size:0.98rem}
+    .hero-marks{gap:1rem 1.6rem}
+    .glass-card{padding:2rem 1.4rem;border-radius:20px}
+    .glass-card h2{font-size:1.6rem}
+    nav{top:0.75rem;width:calc(100% - 1.5rem);padding:0.7rem 0.85rem 0.7rem 1.2rem}
+    .nav-logo{font-size:0.78rem;letter-spacing:0.18em}
+    .nav-cta{padding:0.55rem 1.1rem;font-size:0.7rem}
+    .field-row{grid-template-columns:1fr}
+    .field input{padding:1rem 1.2rem;font-size:16px}
+    .btn-primary{padding:1.1rem;font-size:0.8rem}
+    .section-head{margin-bottom:2.8rem}
+    .care-card{padding:2.1rem 1.7rem}
+    .step{padding:1.9rem 1.6rem}
+    .opening>p{margin-bottom:2.2rem}
+    .founding-cta-card{padding:0.9rem 0.9rem 2.5rem}
+    .founding-cta-card>p{padding:0 1rem}
+    .footer-links{gap:1.3rem;flex-wrap:wrap}
+    .welcome-visual{aspect-ratio:4/3}
+    .photo-frame{inset:0.8rem}
+    .signature{font-size:1.1rem}
+    .btn-outline{padding:0.95rem 2.2rem;font-size:0.75rem}
+}
+@media (max-width:360px){
+    .nav-logo{font-size:0.68rem;letter-spacing:0.14em}
+    .hero-mark span{font-size:0.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+    *{transition-duration:0.01ms !important;animation-duration:0.01ms !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+    <a href="#" class="nav-logo">Silverdale Smiles</a>
+    <div class="nav-links">
+        <a href="#welcome">About</a>
+        <a href="#care">Our Care</a>
+        <a href="#opening">Opening</a>
+        <a href="#waitlist" class="nav-cta">Join the Waitlist</a>
+    </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="waitlist">
+    <div class="hero-left">
+        <span class="eyebrow">Opening Late 2026 · Silverdale</span>
+        <h1>A new home for your family's <em>smile</em></h1>
+        <p class="hero-sub">Silverdale Smiles is a boutique family dental practice opening its doors in late 2026 — thoughtfully designed, gentle by nature, and built around the way modern families live.</p>
+        <div class="hero-marks">
+            <div class="hero-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3.4-8-6.6-8-10.4C4 7 6.2 5 8.8 5c1.4 0 2.5.6 3.2 1.6C12.7 5.6 13.8 5 15.2 5 17.8 5 20 7 20 10.6c0 3.8-3.5 7-8 10.4z"/></svg>
+                <span>Family focused</span>
+            </div>
+            <div class="hero-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+                <span>Modern comfort</span>
+            </div>
+            <div class="hero-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-5"/></svg>
+                <span>Gentle care</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <div id="waitlistForm">
+            <span class="card-badge">Founding Families Waitlist</span>
+            <h2>Be first through the door</h2>
+            <p>Join our waitlist for priority booking, opening updates and exclusive founding-family offers.</p>
+            <form onsubmit="handleWaitlist(event)">
+                <div class="field field-row">
+                    <input type="text" name="first_name" placeholder="First name" autocomplete="given-name" required>
+                    <input type="text" name="last_name" placeholder="Last name" autocomplete="family-name" required>
+                </div>
+                <div class="field"><input type="email" name="email" placeholder="Email address" autocomplete="email" required></div>
+                <div class="field"><input type="tel" name="phone" placeholder="Mobile number" autocomplete="tel"></div>
+                <button type="submit" class="btn-primary">Reserve My Place</button>
+            </form>
+            <p class="card-note">No spam — just opening news and your invitation.</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+            <h3>Welcome to the family</h3>
+            <p>You're on the list. We'll be in touch as opening day approaches.</p>
+        </div>
+    </div>
+</header>
+
+<!-- ============ WELCOME ============ -->
+<section class="welcome" id="welcome">
+    <div class="welcome-grid">
+        <div class="welcome-visual reveal">
+            <img src="https://smile-search-production-uploads-kmfcmkcr.s3.ap-southeast-2.amazonaws.com/images-gallery/1f0d3bf8-58ab-4e6b-8742-ef2bafb07dcd/silverdale-smiles/1785805206779-ovlaLHzKBCetGeK1gMex2.png" alt="Inside the Silverdale Smiles practice" loading="lazy">
+            <div class="photo-frame"></div>
+        </div>
+        <div class="welcome-copy reveal">
+            <span class="eyebrow">Welcome to Silverdale Smiles</span>
+            <h2>Dentistry that feels like <em>coming home</em></h2>
+            <p>We believe a visit to the dentist should feel calm, unhurried and personal. That's why every detail of our new practice — from the warm, Hamptons-inspired interiors to the way we schedule appointments — has been designed around families.</p>
+            <p>Whether it's your little one's very first check-up or a smile you've been meaning to invest in, you'll find gentle hands, honest advice and a team that knows your name.</p>
+            <p class="signature">— The Silverdale Smiles team</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CARE ============ -->
+<section class="care" id="care">
+    <div class="section-head">
+        <span class="eyebrow">What to expect</span>
+        <h2>Complete care for <em>every</em> smile</h2>
+        <p>From first teeth to full smile transformations, our practice will care for your whole family under one beautiful roof.</p>
+    </div>
+    <div class="care-grid">
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5C4.8 3.5 3 5.4 3 8c0 4 2 6 3 12 .2 1 1.6 1 1.8 0 .4-2.3.8-5 2.2-5s1.8 2.7 2.2 5c.2 1 1.6 1 1.8 0 1-6 3-8 3-12 0-2.6-1.8-4.5-4-4.5-1.2 0-2.2.5-3 1.4-.8-.9-1.8-1.4-3-1.4z" transform="translate(3.5 0) scale(0.85)"/></svg>
+            </div>
+            <h3>Family &amp; Children's Dentistry</h3>
+            <p>Gentle check-ups, cleans and preventive care that make even the smallest patients feel at ease — building healthy habits for life.</p>
+        </div>
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 .7-3.6 3.5.9 5.3L12 15l-4.3 2.5.9-5.3L5 8.7 10 8l2-5z"/></svg>
+            </div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Whitening, veneers and smile design — subtle, natural results delivered with an artist's eye and modern technology.</p>
+        </div>
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3>Implants &amp; Restorative Care</h3>
+            <p>From single implants to crowns and bridges, we restore strength, function and confidence with lasting precision.</p>
+        </div>
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5c-2.2 0-4 1.8-4 4.2C4 13 6 15 7 20h2c.3-2 .5-4.5 3-4.5s2.7 2.5 3 4.5h2c1-5 3-7 3-10.8C20 6.8 18.2 5 16 5c-1.5 0-2.9.7-4 2-1.1-1.3-2.5-2-4-2z"/></svg>
+            </div>
+            <h3>Clear Aligners</h3>
+            <p>Discreet, comfortable teeth straightening for teens and adults — designed digitally, monitored personally.</p>
+        </div>
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3.4-8-6.6-8-10.4C4 7 6.2 5 8.8 5c1.4 0 2.5.6 3.2 1.6C12.7 5.6 13.8 5 15.2 5 17.8 5 20 7 20 10.6c0 3.8-3.5 7-8 10.4z"/></svg>
+            </div>
+            <h3>Anxious &amp; Nervous Patients</h3>
+            <p>A calm space, extra time, and a team trained in gentle techniques — because comfort should never be optional.</p>
+        </div>
+        <div class="care-card reveal">
+            <div class="care-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </div>
+            <h3>Emergency Appointments</h3>
+            <p>When the unexpected happens, same-day emergency care will be there for you and your family.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ OPENING ============ -->
+<section class="opening" id="opening">
+    <span class="eyebrow">The countdown is on</span>
+    <h2>Opening in Silverdale, <em>late 2026</em></h2>
+    <p>Our doors open soon. Follow along as we bring a new standard of family dental care to the community — and secure your place before we do.</p>
+    <div class="opening-steps">
+        <div class="step reveal">
+            <div class="step-label">Now</div>
+            <h3>Join the waitlist</h3>
+            <p>Reserve your family's place and follow the build as our practice comes to life.</p>
+        </div>
+        <div class="step reveal">
+            <div class="step-label">Before opening</div>
+            <h3>Priority invitations</h3>
+            <p>Waitlist families receive first access to appointment bookings and exclusive founding offers.</p>
+        </div>
+        <div class="step reveal">
+            <div class="step-label">Late 2026</div>
+            <h3>Doors open</h3>
+            <p>Step inside, meet the team, and make Silverdale Smiles your family's dental home.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOUNDING FAMILIES ============ -->
+<section class="founding">
+    <div class="founding-inner">
+        <div class="reveal">
+            <span class="eyebrow">Founding families</span>
+            <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.15;color:var(--chocolate);margin-bottom:2rem">Why join the <em style="font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)">waitlist?</em></h2>
+            <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.8L12 16.5 6.4 20l1.6-6.8L3 9l6.6-.8L12 2z"/></svg>
+                <div>
+                    <h3>Priority booking</h3>
+                    <p>First choice of appointment times when our books open — before the general public.</p>
+                </div>
+            </div>
+            <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 12h18"/></svg>
+                <div>
+                    <h3>Founding-family offers</h3>
+                    <p>Exclusive opening specials on check-ups, whitening and new-patient visits.</p>
+                </div>
+            </div>
+            <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                <div>
+                    <h3>Behind-the-scenes updates</h3>
+                    <p>Watch the practice take shape and be the first to know our opening date.</p>
+                </div>
+            </div>
+        </div>
+        <div class="founding-cta-card reveal">
+            <div class="founding-photo">
+                <img src="https://smile-search-production-uploads-kmfcmkcr.s3.ap-southeast-2.amazonaws.com/images-gallery/1f0d3bf8-58ab-4e6b-8742-ef2bafb07dcd/silverdale-smiles/1785805206326-4qm5Gc9ddw-TeJGADxQY9.png" alt="The Silverdale Smiles experience" loading="lazy">
+            </div>
+            <div class="wordmark">Silverdale<br>Smiles</div>
+            <div class="wordmark-rule" style="justify-content:center">Late 2026</div>
+            <p>Your family's place is waiting. It only takes a moment to reserve it.</p>
+            <a href="#waitlist" class="btn-outline">Join the Waitlist</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="footer-wordmark">Silverdale Smiles</div>
+    <div class="footer-rule">Family Dental Care</div>
+    <div class="footer-links">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#waitlist">Waitlist</a>
+    </div>
+    <p class="footer-fine">© 2026 Silverdale Smiles · Opening late 2026 · silverdalesmiles.com.au</p>
+</footer>
+
+<script>
+function handleWaitlist(e){
+    e.preventDefault();
+    var form = e.target;
+    var data = {
+        first_name: form.first_name.value,
+        last_name: form.last_name.value,
+        email: form.email.value,
+        phone: form.phone.value
+    };
+    // Wire this to your CRM / email endpoint
+    console.log('Waitlist signup:', data);
+    document.getElementById('waitlistForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+}
+
+// nav glass intensifies on scroll
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+// reveal on scroll
+var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
